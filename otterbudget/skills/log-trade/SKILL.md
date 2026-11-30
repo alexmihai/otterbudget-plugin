@@ -26,7 +26,8 @@ Record, correct or delete a trade in the connected OtterBudget portfolio. A buy 
 Resolve every field from the message and the reads before you ask anything. Guess what the message leaves out. Ask once.
 
 1. Resolve these from the message:
-   - The asset: its ticker, its ISIN or a broker's symbol form, a market code joined to the ticker by a dot ("US.SIMO" is SIMO).
+   - The asset: its ticker, its ISIN or its provider symbol. A broker's prefix ("US." in "US.SEMI" or "US.SIMO") is the broker's, not a market code, so send the ticker without it ("US.SIMO" is SIMO). Tradeville writes "US." for Europe-listed funds too.
+   - The listing, when the message, the statement or the reads give it: its exchange, or the provider symbol of an asset the member holds, from `list_holdings` ("SEMI.AS"). Send that exchange as `exchange`, or that provider symbol as `ticker`. Without either, the tool finds the asset by the ticker alone.
    - The broker and the settlement currency ("tradeville usd" is Tradeville, settled in USD). When the message names no broker and the portfolio holds the asset at one broker only, take that broker. The settlement currency defaults to the asset's trade currency.
    - The side, the quantity and the price ("cumparat 5 US.SIMO la 215.73" is a buy of 5 at 215.73).
    - The date: today unless the message gives one. Leave `fees` out, so the broker's fee rule fills them.
@@ -44,7 +45,7 @@ Resolve every field from the message and the reads before you ask anything. Gues
 
 A buy of a ticker the portfolio has no asset for is a new trade like any other: resolve it, guess what it leaves out and preview it with `add_position` without `reviewed`. The tool adds the asset in the same save, and its preview says "Saving adds the asset ..." with the asset's name, exchange, currency, kind and sector. Put that line in the summary, above the preview's figures. A ticker the member watches takes the watchlist item's details, and any other ticker the price provider's.
 
-- When `add_position` refuses because the ticker is listed on more than one exchange, ask for the exchange, naming the ones the tool gives, in one message with any other field you have no guess for. Call no write until the member answers.
+- When `add_position` refuses with `ambiguous_listing` (the portfolio holds two assets of the ticker) or because the ticker is listed on more than one exchange, ask which listing it is, naming each one the tool lists, in one message with any other field you have no guess for. Call no write until the member answers. Send the answer as `exchange`, or as the provider symbol in `ticker`.
 - When the tool refuses for another reason (no such listing, or the price provider did not answer or is paused), give the tool's line as it is and save nothing.
 
 ## A correction or a delete
@@ -59,10 +60,11 @@ A buy of a ticker the portfolio has no asset for is a new trade like any other: 
 
 Show one summary and end it with "Save or change?". It holds, in this order:
 
-1. For a new trade: the preview's line that names a new asset, when it has one, then the asset, the broker, the side, the instrument, the quantity, the price, the date, the settlement currency, and the FX rate and the lots where they apply. Each guess shows its alternatives in brackets.
-2. The preview's figures: gross, fees, swap, tax, net and the cash after. For a new trade, name the fee as the broker's rule gives it. Then list each recorded sell the write recomputes, by its date, with its new figures.
-3. "Looks already recorded", where it applies.
-4. For a move: the old and the new broker (XTB → Tradeville) and, for each account, its cash change and its cash after, named by its broker and currency (+€1,124.00 for EUR at XTB, −€1,124.00 for EUR at Tradeville).
+1. For a new trade: the preview's line that names a new asset, when it has one, then the asset with how the asset was found, from `resolvedBy` (the portfolio's own asset, the watchlist or the price provider), then the broker, the side, the instrument, the quantity, the price, the date, the settlement currency, and the FX rate and the lots where they apply. Each guess shows its alternatives in brackets.
+2. The preview's `priceMismatch` line, as the tool words it, when the preview has one. It warns that the price is far from the listing's: the member checks that this is the listing they traded, or sends its exchange or provider symbol. A plain yes still saves.
+3. The preview's figures: gross, fees, swap, tax, net and the cash after. For a new trade, name the fee as the broker's rule gives it. Then list each recorded sell the write recomputes, by its date, with its new figures.
+4. "Looks already recorded", where it applies.
+5. For a move: the old and the new broker (XTB → Tradeville) and, for each account, its cash change and its cash after, named by its broker and currency (+€1,124.00 for EUR at XTB, −€1,124.00 for EUR at Tradeville).
 
 ## The yes
 

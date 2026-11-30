@@ -52,11 +52,12 @@ When the member says to sell, hand over to `log-trade`, which previews again and
 
 1. Name the asset, broker, instrument, sell date, quantity and price. Give the latest quote's time when that price is used.
 2. Give one row per preview, naming its lots by purchase date and units. Show gross, swap, fees, tax and net from `preview.sell`, in the asset's trade currency. Gross and net are profit figures, not sale proceeds. Compare the returned tax and net across the choices; give no rate of your own.
-3. Show the returned `preview.cashChange` in settlement currency. If `preview.affected` names recorded sells, show their dates, old and new cost, tax and net, cash changes and cash after where returned. Do not invent a cash balance absent from the response.
-4. Say which choices were duplicates or could not cover the quantity, and why. State that nothing was saved.
-5. Every amount carries its currency code; every change carries its sign. Do not add amounts across currencies.
-6. Mark Stale with the price's time, Estimate for an estimated price or figure, No price for a missing current quote, and Incomplete for unavailable lots or preview figures. Give each reason once under the answer. Never replace a missing figure with zero.
-7. Give one "Prices as of" line with the time of the oldest current price used. If none was used, say so and identify the member's supplied price.
+3. When the preview carries `priceMismatch` for a price the member named, say how far that price is from the listing's close or last price, with that reference's date and the percent the tool gives. The sell is of an asset the member holds, so suggest no other listing, exchange or provider symbol. The tax and net still come from the member's price.
+4. Show the returned `preview.cashChange` in settlement currency. If `preview.affected` names recorded sells, show their dates, old and new cost, tax and net, cash changes and cash after where returned. Do not invent a cash balance absent from the response.
+5. Say which choices were duplicates or could not cover the quantity, and why. State that nothing was saved.
+6. Every amount carries its currency code; every change carries its sign. Do not add amounts across currencies.
+7. Mark Stale with the price's time, Estimate for an estimated price or figure, No price for a missing current quote, and Incomplete for unavailable lots or preview figures. Give each reason once under the answer. Never replace a missing figure with zero.
+8. Give one "Prices as of" line with the time of the oldest current price used. If none was used, say so and identify the member's supplied price.
 
 ## Hand-offs
 
