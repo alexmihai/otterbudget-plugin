@@ -1,6 +1,6 @@
 ---
 name: allocation-checkup
-description: "Reads where the member's OtterBudget portfolio is concentrated or off its targets: caps, drift, the largest holdings and sectors, CFD exposure and currency shares. Use for concentration, targets, caps, CFD exposure or a currency move. Not for what to buy or sell (rebalance-plan)."
+description: "Reads where the member's OtterBudget portfolio is concentrated or off its targets: caps, drift, the largest holdings and sectors, CFD exposure and currency shares. Use for concentration, targets, caps, CFD exposure or a currency move. Not for what to buy or sell (rebalance-plan) or which holdings weigh above or below a share of the portfolio (holdings-filter)."
 ---
 
 # Allocation checkup

@@ -1,6 +1,6 @@
 ---
 name: ytd-gains
-description: Computes year-to-date gains on the stocks and ETFs in the member's OtterBudget portfolio, per asset in its trade currency, from the OtterBudget MCP tools. Use when the member asks for gains, returns or performance this year, YTD or year to date, for the portfolio, its stocks and ETFs, one ticker or one broker.
+description: Computes year-to-date gains on the stocks and ETFs in the member's OtterBudget portfolio, per asset in its trade currency, from the OtterBudget MCP tools. Use when the member asks for gains, returns or performance this year, YTD or year to date, for the portfolio, its stocks and ETFs, one ticker or one broker. Not for which holdings are winning, losing or flat this year as the Assets page filters them (holdings-filter).
 ---
 
 # Year-to-date gains

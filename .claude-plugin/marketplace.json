@@ -1,13 +1,13 @@
 {
   "name": "otterbudget-plugin",
   "owner": { "name": "OtterBudget" },
-  "description": "Your OtterBudget portfolio and spending in Claude: the connection to the OtterBudget MCP server and fifteen skills for gains, trades, allocation, rebalancing, the watchlist, spending, expenses, bank payments, payouts, earnings, a daily briefing, sell tax, cash, what's new in the app and importing from a sheet. Needs an OtterBudget account.",
+  "description": "Your OtterBudget portfolio and spending in Claude: the connection to the OtterBudget MCP server and sixteen skills for gains, trades, allocation, rebalancing, the watchlist, spending, expenses, bank payments, payouts, earnings, a daily briefing, sell tax, cash, what's new in the app, importing from a sheet and finding holdings by the Assets filters. Needs an OtterBudget account.",
   "plugins": [
     {
       "name": "otterbudget",
       "source": "./otterbudget",
-      "version": "1.18.0",
-      "description": "Your OtterBudget portfolio and spending in Claude: the connection to the OtterBudget MCP server and fifteen skills for gains, trades, allocation, rebalancing, the watchlist, spending, expenses, bank payments, payouts, earnings, a daily briefing, sell tax, cash, what's new in the app and importing from a sheet. Needs an OtterBudget account."
+      "version": "1.19.0",
+      "description": "Your OtterBudget portfolio and spending in Claude: the connection to the OtterBudget MCP server and sixteen skills for gains, trades, allocation, rebalancing, the watchlist, spending, expenses, bank payments, payouts, earnings, a daily briefing, sell tax, cash, what's new in the app, importing from a sheet and finding holdings by the Assets filters. Needs an OtterBudget account."
     }
   ]
 }

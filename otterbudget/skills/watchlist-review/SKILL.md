@@ -1,6 +1,6 @@
 ---
 name: watchlist-review
-description: "Reviews the member's OtterBudget watchlist and price targets: held and watched tickers near or past a Buy at or Sell at, the watchlist's large 30-day moves, stale quotes and missing or old theses. Use for the watchlist or price alerts. Not for the holdings' moves (portfolio-briefing)."
+description: "Reviews the member's OtterBudget watchlist and price targets: held and watched tickers near or past a Buy at or Sell at, the watchlist's large 30-day moves, stale quotes and missing or old theses. Use for the watchlist or price alerts. Not for the holdings' moves (portfolio-briefing) or holdings picked by a price alert together with another Assets filter (holdings-filter)."
 ---
 
 # Watchlist review

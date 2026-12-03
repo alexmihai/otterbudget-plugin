@@ -1,6 +1,6 @@
 # OtterBudget plugin
 
-The OtterBudget plugin connects Claude to your OtterBudget portfolio and spending. It adds the connection to the OtterBudget MCP server and fifteen skills: `ytd-gains`, `log-trade`, `allocation-checkup`, `rebalance-plan`, `watchlist-review`, `spending-check`, `upcoming-payouts`, `portfolio-briefing`, `log-expense`, `sell-tax-preview`, `cash-check`, `confirm-payments`, `whats-new`, `earnings-preview` and `import-sheet`. You need an OtterBudget account.
+The OtterBudget plugin connects Claude to your OtterBudget portfolio and spending. It adds the connection to the OtterBudget MCP server and sixteen skills: `ytd-gains`, `log-trade`, `allocation-checkup`, `rebalance-plan`, `watchlist-review`, `spending-check`, `upcoming-payouts`, `portfolio-briefing`, `log-expense`, `sell-tax-preview`, `cash-check`, `confirm-payments`, `whats-new`, `earnings-preview`, `import-sheet` and `holdings-filter`. You need an OtterBudget account.
 
 ## Install
 
