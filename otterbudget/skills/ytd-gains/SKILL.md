@@ -1,6 +1,6 @@
 ---
 name: ytd-gains
-description: Computes year-to-date gains on the stocks and ETFs in the member's OtterBudget portfolio, per asset in its trade currency, from the OtterBudget MCP tools. Use when the member asks for gains, returns or performance this year, YTD or year to date, for the portfolio, its stocks and ETFs, one ticker or one broker. Not for which holdings are winning, losing or flat this year as the Assets page filters them (holdings-filter).
+description: Use when the member asks "How did my portfolio do this year?", "What are my gains on AAPL since January?" or for gains YTD. Gains this year per asset, in its trade currency.
 ---
 
 # Year-to-date gains
@@ -9,7 +9,8 @@ Compute Active YTD, Closed YTD and Total YTD for the stocks and ETFs of the conn
 
 ## When it applies
 
-- The ask is for gains, returns or performance this year, YTD or year to date, for the portfolio, its stocks and ETFs, one ticker or one broker. Answer it.
+- The ask is for gains, returns or performance this year, YTD or year to date, for the portfolio, its stocks and ETFs, one ticker or one broker ("How did my portfolio do this year?", "What are my gains on AAPL since January?"). Answer it.
+- The ask is how the portfolio is doing with no period, which positions win or lose with no period, which holdings win or lose this year, spending this year, payouts or dividends, or a tax question. Hand over as the hand-offs say and give no figure.
 - The ask names another period. Answer "This computes the current calendar year only, from 1 January to today." and give no figure.
 - The ask covers bonds or deposits. Give no figure for them and say "Bond and deposit gains are not computed here, because the OtterBudget tools do not give a bond's last coupon date or a computed total for the deposits that matured or were cancelled this year; Gains YTD on the Dashboard includes them." If the ask covers bonds, follow it with "To see the coupons your bonds paid this year, open Assets, switch to Closed, pick this year and choose Bonds." An ask about the whole portfolio gets the stocks and ETFs answer with those two sentences.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
@@ -56,3 +57,21 @@ Put the mark on the row and give each reason once under the table.
 5. Give one "Prices as of" line: the time of the oldest current price and the session date of the year-end closes.
 6. Give the reasons for the marks.
 7. Show the working per lot only when the member asks for it.
+
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table per trade currency, as above. Chart: when one currency group holds 3 rows or more and the answer has no other group, bars of Total YTD per asset; with several groups, the same bars for the group with the most rows, and name that currency under the chart.
+
+## Hand-offs
+
+- How the portfolio or a holding is doing with no period, today, this week or last month, or which positions win or lose with no period: `portfolio-briefing`.
+- Which holdings win or lose this year, or match other Assets filters: `holdings-filter`.
+- Spending this year: `spending-check`.
+- Coupons, maturities, payouts or dividends: `upcoming-payouts`.
+- Tax already paid this year: the server's guidance.

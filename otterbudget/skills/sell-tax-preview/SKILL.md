@@ -1,6 +1,6 @@
 ---
 name: sell-tax-preview
-description: Previews the tax and net of a sell the member is considering in OtterBudget, from the app's own tax model, and compares lot choices; it saves nothing. Use for a sell's tax before selling or which lots to sell. Not for a sell already made (log-trade).
+description: Use when the member asks "What tax would I pay if I sold 20 AAPL?", "Which lots should I sell to pay less tax?" or is thinking of selling. Tax and net before a sale; saves nothing.
 ---
 
 # Sell tax preview
@@ -9,7 +9,7 @@ Preview the tax and net of a sell the member is considering, using the app's own
 
 ## When it applies
 
-- The member asks for a sell's tax before selling, or which lots to sell. Follow the steps below.
+- The member asks for a sell's tax before selling, which lots to sell, or what they would keep from a sell they are considering ("I'm thinking of selling half my NVDA.", "How much would I keep if I sold all my NVDA?"). Follow the steps below.
 - The ask belongs to a topic under Hand-offs. Hand it over instead of running this preview.
 - The OtterBudget tools are not available. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - The connection has no portfolio or lacks `portfolio:read`. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
@@ -59,8 +59,19 @@ When the member says to sell, hand over to `log-trade`, which previews again and
 7. Mark Stale with the price's time, Estimate for an estimated price or figure, No price for a missing current quote, and Incomplete for unavailable lots or preview figures. Give each reason once under the answer. Never replace a missing figure with zero.
 8. Give one "Prices as of" line with the time of the oldest current price used. If none was used, say so and identify the member's supplied price.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: one table of the lot choices (lots, gross, fees, tax, net). Chart: when it compares three lot choices, bars of the net per choice.
+
 ## Hand-offs
 
 - Gains on a holding this year: `ytd-gains`.
 - A sell already made, or a fix to a recorded trade: `log-trade`.
 - Tax already paid this year: the server's guidance.
+- Whether to sell, or how a holding is doing: `portfolio-briefing`.

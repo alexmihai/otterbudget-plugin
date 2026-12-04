@@ -1,6 +1,6 @@
 ---
 name: rebalance-plan
-description: Plans buys, and sells when the member asks, toward their own OtterBudget allocation targets, in whole units at the latest prices, and checks whether a planned buy crosses a target or a cap. Use for new money to invest, a rebalance or a planned buy's effect. Not for recording a trade (log-trade) or concentration alone (allocation-checkup).
+description: Use when the member asks "I have 5,000 RON to invest. Where does it go?", "Rebalance my portfolio." or "I want to buy 10 VWCE." Plans whole units toward their targets; saves nothing.
 ---
 
 # Rebalance plan
@@ -10,7 +10,8 @@ Plan whole-unit trades that move the connected OtterBudget portfolio toward its 
 ## When it applies
 
 - The ask is for new money to place, a rebalance, or where money should go. Ask first, every time, "Plan with new money only, or a full rebalance with sells?" and plan after the answer. A message that already says new money only, or a full rebalance with sells, answers it.
-- The ask is a planned buy's effect on a target or a cap, such as buying 2,000 EUR of ASML. Ask nothing first and run "A planned buy" below.
+- The ask is a planned buy's effect on a target or a cap, such as buying 2,000 EUR of ASML or "I want to buy 10 VWCE". Ask nothing first and run "A planned buy" below.
+- The ask is a purchase or a goal by a date, or a loan or a debt. See the hand-offs below and give no figure.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
 - `list_allocation_targets` says it is waiting for exchange rates, or `get_allocation` refuses for missing rates. Say the plan waits for FX rates and give no figure.
@@ -81,6 +82,16 @@ Put the mark on the row and give each reason once under the table.
 - Estimate: the line is valued at cost, as a bond is.
 - Incomplete: a figure a step needs is missing. Name it and give no figure that depends on it.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the plan's trades (ticker, units, price, amount) and the cash left over. No chart: a plan is a list of trades to make.
+
 ## Hand-offs
 
 - Concentration, caps or drift without a plan: `allocation-checkup`.
@@ -88,3 +99,5 @@ Put the mark on the row and give each reason once under the table.
 - Setting or clearing a target: the server's guidance.
 - Recording a trade the member made: `log-trade`.
 - Which lots to sell, or a sell's tax: `sell-tax-preview`.
+- A purchase or a goal by a date: `can-i-afford`.
+- A loan or a debt: no skill; OtterBudget holds no debts.

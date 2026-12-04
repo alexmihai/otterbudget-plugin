@@ -1,6 +1,6 @@
 ---
 name: watchlist-review
-description: "Reviews the member's OtterBudget watchlist and price targets: held and watched tickers near or past a Buy at or Sell at, the watchlist's large 30-day moves, stale quotes and missing or old theses. Use for the watchlist or price alerts. Not for the holdings' moves (portfolio-briefing) or holdings picked by a price alert together with another Assets filter (holdings-filter)."
+description: Use when the member asks "How is my watchlist doing?", "Is anything near my buy price?", "Which of my holdings are near a price target?" or about price alerts. Flags targets and moves.
 ---
 
 # Watchlist review
@@ -9,7 +9,8 @@ Flag the items of the connected OtterBudget watchlist, and the price targets of 
 
 ## When it applies
 
-- The ask is for the watchlist or price alerts: items near their target, held tickers near a price target, watchlist moves, missing or old theses. Answer it.
+- The ask is for the watchlist or price alerts: items near their target ("Is anything near my buy price?"), held tickers near a price target, watchlist moves, missing or old theses. Answer it.
+- The ask is for the holdings' moves or gains, research on a ticker, earnings dates, or holdings picked by a price alert together with another Assets filter. Hand over as the hand-offs say and give no figure.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
 
@@ -53,7 +54,20 @@ Put the mark on the row and give each reason once under the answer.
 8. Give the reasons for the marks.
 9. When the member asks about one flagged item, read its dossier and summarise its latest session: the date, the summary and the open questions. Do not judge whether its thesis still holds.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the flagged items. No chart: its rows mix flags of different kinds.
+
 ## Hand-offs
 
-- The holdings' moves today or this week: `portfolio-briefing`.
+- The holdings' moves or gains, or how one holding is doing: `portfolio-briefing`.
 - Whether a thesis still holds: the server's guidance.
+- Research on a ticker: the server's guidance.
+- Earnings dates or a coming report: `earnings-preview`.
+- Holdings picked by a price alert with another Assets filter: `holdings-filter`.

@@ -1,6 +1,6 @@
 ---
 name: import-sheet
-description: "Imports the person's starting values from a sheet or file they share into OtterBudget: lots at brokers already added in the app, each broker's cash and expenses, in batches that a plain yes saves after the person sees them. Use when the person asks to import or bring in holdings, trades, cash or expenses from a sheet, a CSV or a file. Not for one trade (log-trade), one expense (log-expense) or one broker's cash (cash-check)."
+description: Use when the member shares a sheet or a file and asks "Import my trades from this sheet." or "Add these expenses from my CSV." Imports lots, cash and expenses in batches, each after a yes.
 ---
 
 # Import from a sheet
@@ -9,7 +9,7 @@ Bring the member's starting values from a sheet they share into the connected Ot
 
 ## When it applies
 
-- The member shares a sheet, a CSV, a file or a pasted table and asks to import or bring in holdings, trades, cash or expenses. Do it.
+- The member shares a sheet, a CSV, a file or a pasted table and asks to import or bring in holdings, trades, cash or expenses ("Import my trades from this sheet.", "Add these expenses from my CSV."). Do it.
 - The ask is one trade, one expense or one broker's cash. Use the Hand-offs below.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and save nothing.
 - A tool says the connection lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and save nothing.
@@ -59,6 +59,16 @@ For each batch:
 ## The answer
 
 At the end say how many records of each kind you saved (lots, expenses, cash balances), then list each skipped row with its reason: Looks already recorded, a broker or ticker the portfolio lacks, Not imported, or no yes. Every amount carries its currency code.
+
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: each batch as a table, as before. No chart.
 
 ## Hand-offs
 

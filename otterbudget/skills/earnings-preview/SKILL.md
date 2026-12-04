@@ -1,6 +1,6 @@
 ---
 name: earnings-preview
-description: "Lists the coming earnings reports of the stocks the member holds in OtterBudget and writes a pre-earnings research note for a report, saved to the stock's research. Use for earnings dates, a coming report or a pre-earnings note, when asked or as a daily scheduled task. Not for the watchlist (watchlist-review) or the portfolio's moves (portfolio-briefing)."
+description: Use when the member asks "When does NVDA report?", "Which of my stocks report earnings this week?", "What do analysts expect from NVDA?" or "Write the pre-earnings notes." Dates and notes.
 ---
 
 # Earnings preview
@@ -11,6 +11,7 @@ Tell the member which of their held stocks report earnings, and write a pre-earn
 
 - The ask is for earnings dates, a coming report, one report's figures or a pre-earnings note, such as "Which of my stocks report earnings this week?", "When does NVDA report?", "What do analysts expect from NVDA's report?" or "Write a pre-earnings note for NVDA.". Answer it.
 - The ask is "Write the pre-earnings notes.". This is the scheduled task's prompt: follow The scheduled run.
+- The ask is one holding's figures, the portfolio's moves, or research beyond a report ("Research NVDA for me."). Hand over as the hand-offs say and write no note.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no row.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no row.
 - A save is refused because the connection lacks research:write. Answer "This connection cannot save research. Reconnect and approve research:write, or ask a household admin for Investments read access." and save nothing. A dates ask still answers without research:write.
@@ -70,3 +71,18 @@ Where you have no web search, say in the summary that the note uses the app's fi
 The note gives no sentiment score and no advice to buy or sell. It reports what analysts and sources say, each attributed.
 
 When a save is refused because the report's date moved, read `list_upcoming_earnings` again and save once more only when the report is still within 3 days and has no note.
+
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the report dates. No chart: its rows are dates.
+
+## Hand-offs
+
+- One holding's figures or the portfolio's moves: `portfolio-briefing`.
+- Research beyond a report: the server's guidance.

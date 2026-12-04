@@ -1,6 +1,6 @@
 ---
 name: confirm-payments
-description: "Walks the member through the bank payments of their own bank links that wait in their OtterBudget spending profile: shows each one's amount, date, category and account, then confirms, matches, moves or deletes it after a yes in the chat. Use when the member asks what is waiting to confirm, or to confirm, file, move or delete bank payments. Not for an expense the bank did not send (log-expense) or budgets (spending-check)."
+description: Use when the member asks "What bank payments are waiting?" or says "Confirm all the suggested ones." or "That LIDL payment was groceries." Their own bank links only; each after a yes.
 ---
 
 # Confirm bank payments
@@ -9,7 +9,7 @@ Show the bank payments that wait in the connected OtterBudget spending profile, 
 
 ## When it applies
 
-- The member asks what is waiting, or asks to confirm, file, match, move or delete a bank payment. Do it.
+- The member asks what is waiting ("What bank payments are waiting?", "Anything from my bank to confirm?"), or asks to confirm, file, match, move or delete a bank payment ("Confirm all the suggested ones.", "That LIDL payment was groceries."). Do it.
 - The ask is for an expense the bank did not send, a budget or an account's balance. Use the hand-offs below.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and do nothing else.
 - You know the connection lacks write in Spending or `spending:write`, or a tool refuses the connection as a reader. Answer "This connection cannot confirm payments. Reconnect and approve spending:write, or ask a household admin for Spending write access." and call no tool.
@@ -93,6 +93,16 @@ When the member says a payment is not an expense, or asks to delete it, show it,
 ## The answer
 
 After a save, give the saved fields in the same words as the summary, and say it is saved. When a write fails, give the server's message and say nothing was saved.
+
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the waiting payments, and each summary as a short table before its question. No chart.
 
 ## Hand-offs
 

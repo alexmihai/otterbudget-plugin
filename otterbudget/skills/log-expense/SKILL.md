@@ -1,6 +1,6 @@
 ---
 name: log-expense
-description: Adds, schedules, corrects, deletes or stops expenses in the member's OtterBudget spending profile, in RON or EUR, from one of their accounts, after a yes in the chat. Use when the member tells you an expense or a repeating one, or asks to change one this client added. Not for budget questions (spending-check), an account's balance (cash-check) or a bank payment waiting to be confirmed (confirm-payments).
+description: Use when the member says "I want to record an expense.", "Log my lunch, 45 lei.", "I spent 230 at Kaufland." or "Add Netflix every month." Records, fixes or stops expenses after a yes.
 ---
 
 # Log an expense
@@ -9,8 +9,9 @@ Add or schedule an expense in the connected OtterBudget spending profile, or cor
 
 ## When it applies
 
-- The member tells you an expense to add, a repeating one to schedule, or asks to change, delete or stop one. Do it.
-- The ask is about a budget or spending totals, or a bank payment waiting to be confirmed. Use the hand-offs below.
+- The member tells you an expense to add, a repeating one to schedule, or asks to change, delete or stop one, in their own words ("I want to record an expense.", "Log my lunch, 45 lei.", "I spent 45 on groceries today."). Do it.
+- When the member only says that they want to record an expense, ask once, in one message, for the amount and what it was for, and call no write until the member answers. Then resolve and guess the date, the category and the account as below, and keep "Save or change?".
+- The ask is about a budget, spending totals or subscriptions, a bank payment waiting to be confirmed, a trade, a sheet of expenses, or a purchase not yet made ("I'm planning to spend 2,000 on a sofa."). Use the hand-offs below.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and do nothing else.
 - A tool says the connection cannot read a spending profile. Answer "This connection cannot read a spending profile. Reconnect and approve spending:read, or ask a household admin for Spending read access." and call no tool.
 - You know the connection lacks `spending:write`, or a write tool says so. Answer "This connection cannot save expenses. Reconnect and approve spending:write, or ask a household admin for Spending write access." and call no write.
@@ -54,7 +55,7 @@ Only an expense or a schedule that this client added can be changed. The server 
 
 ## Several expenses
 
-A receipt photo or a pasted list, where you can read it: list the expenses you found. Give each one its own summary, its own "Save or change?" and its own `idempotencyKey`. A yes saves only the expense it answers.
+A receipt photo or a pasted list, where you can read it: list the expenses you found. Give each one its own summary, its own "Save or change?" and its own `idempotencyKey`. A yes saves only the expense it answers. Show several expenses from one message as one table, each still with its own summary and its own yes.
 
 ## Keys
 
@@ -64,10 +65,23 @@ Make a new `idempotencyKey` for each expense or schedule when you first call its
 
 After a save, give the saved fields in the same words as the summary, and say it is saved. When a write fails, give the server's message and say nothing was saved.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: the summary as a short table of the fields, then "Save or change?"; several expenses from one message as one table, each still with its own summary and yes. No chart.
+
 ## Hand-offs
 
-- Budgets or spending totals: `spending-check`.
+- Budgets, spending totals or subscriptions: `spending-check`.
 - An account's balance: `cash-check`.
 - Setting an account's or a broker's balance: no skill; the tool's own description says how.
 - A bank payment waiting to be confirmed: `confirm-payments`.
 - Moving money between accounts: the app's Move money on Cash; no skill.
+- A trade or a broker's statement line: `log-trade`.
+- A sheet or a file of expenses: `import-sheet`.
+- A purchase not yet made: `can-i-afford`.

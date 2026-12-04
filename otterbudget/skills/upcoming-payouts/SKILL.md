@@ -1,6 +1,6 @@
 ---
 name: upcoming-payouts
-description: Lists the coupons and maturities the member's OtterBudget bonds and deposits pay in the next 12 months, as the Dashboard's Upcoming payouts card does. Use for coupons, maturities and payouts. Not for gains (ytd-gains).
+description: Use when the member asks "When is my next coupon?", "What payouts do I get in the next months?", "When does my deposit mature?" or about dividends. Coupons and maturities.
 ---
 
 # Upcoming payouts
@@ -9,9 +9,10 @@ Show the coupons and maturities of the connected OtterBudget portfolio's bonds a
 
 ## When it applies
 
-- The ask is for coupons, maturities or payouts, such as "When is my next coupon?" or "What matures in the next 90 days?". Answer it.
+- The ask is for coupons, maturities or payouts, such as "When is my next coupon?", "What matures in the next 90 days?" or "When does my deposit mature?". Answer it.
 - The ask names a maturity beyond the next 12 months, such as "When does my Fidelis 2031 bond mature?". Run "A maturity beyond 12 months" below.
-- The ask is about dividends. Say that dividends are not tracked.
+- The ask is about dividends ("How much did I earn in dividends?"). Give no figure and say "Dividends are not tracked."
+- The ask is about interest earned this year, months that savings would cover, a repeating expense, or subscriptions. Hand over as the hand-offs say and give no figure.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
 
@@ -48,8 +49,19 @@ The rows reach past 12 months, so cut them first. Count from today, which is the
 7. Every amount carries its currency code, and every change its sign. Add no amounts of different currencies yourself.
 8. This skill uses no price, so it gives no "Prices as of" line.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table by date. Chart: bars per month in the reporting currency when the rows span 3 months or more, else one bar per row when there are 3 rows or more. Dashboard on ask: the table and the chart.
+
 ## Hand-offs
 
 - Interest or gains earned this year: `ytd-gains`.
-- Months that savings would cover: `spending-check`.
+- Months that savings would cover: `can-i-afford`.
 - A repeating expense: `log-expense`.
+- Subscriptions or what the member spends: `spending-check`.

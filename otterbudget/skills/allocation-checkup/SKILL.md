@@ -1,6 +1,6 @@
 ---
 name: allocation-checkup
-description: "Reads where the member's OtterBudget portfolio is concentrated or off its targets: caps, drift, the largest holdings and sectors, CFD exposure and currency shares. Use for concentration, targets, caps, CFD exposure or a currency move. Not for what to buy or sell (rebalance-plan) or which holdings weigh above or below a share of the portfolio (holdings-filter)."
+description: Use when the member asks "Am I diversified enough?", "Where am I too concentrated?", "How much of my portfolio is in tech?" or about caps, targets or a currency move. Reads only.
 ---
 
 # Allocation checkup
@@ -9,8 +9,8 @@ Read where the connected OtterBudget portfolio is concentrated or off its target
 
 ## When it applies
 
-- The ask is for concentration, caps, targets, drift, CFD exposure, currency shares or a currency move. Answer it.
-- The ask is for what to buy or sell, or a planned buy's effect. See the first hand-off below.
+- The ask is for concentration, diversification, a sector's or a currency's share, caps, targets, drift, CFD exposure or a currency move ("Am I diversified enough?", "How much of my portfolio is in tech?"). Answer it. For "Am I diversified enough?" give the answer below, measured against the member's own targets and caps, and recommend no buy, no sell and no hold.
+- The ask is for what to buy or sell, a planned buy's effect, which holdings weigh above or below a share, or an account's balance. See the hand-offs below.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
 - A tool says exchange rates are missing. Say so and give no share, drift or currency figure.
@@ -55,7 +55,19 @@ Give these in this order. Leave out a part with no lines, and say that it has no
 
 Every amount carries its currency code, and every change its sign.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the lines (share, target and band, drift, amount). Chart: bars of each line's share against its target band, the lines above a cap first. Dashboard on ask: the lines, the signals and the currency shares.
+
 ## Hand-offs
 
 - New money to place, a rebalance or a planned buy's effect: `rebalance-plan`.
 - Setting or clearing a target: the server's guidance.
+- Which holdings weigh above or below a share of the portfolio: `holdings-filter`.
+- An account's or a broker's balance: `cash-check`.

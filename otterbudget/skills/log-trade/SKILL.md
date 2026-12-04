@@ -1,6 +1,6 @@
 ---
 name: log-trade
-description: Records, corrects or deletes a trade in the member's OtterBudget portfolio, through the tool's preview and a yes in the chat. Use when the member tells you a buy or a sell they made, or asks to fix or delete a recorded one. Not for a sell's tax before selling (sell-tax-preview) or a plan (rebalance-plan).
+description: Use when the member says "I bought more VWCE.", "I sold half my NVDA.", "I want to record a trade." or pastes a broker's line. Records, fixes or deletes a trade after a yes.
 ---
 
 # Log a trade
@@ -9,8 +9,8 @@ Record, correct or delete a trade in the connected OtterBudget portfolio. A buy 
 
 ## When it applies
 
-- The member tells you a buy or a sell they made, or asks to fix or delete a recorded one. Answer it.
-- The ask is a sell's tax before selling, or a plan. Use the Hand-offs below.
+- The member tells you a buy or a sell they made, in their own words ("I sold half my NVDA.", "I bought more VWCE.", "I want to record a trade."), pastes a broker's statement line, or asks to fix or delete a recorded one. Answer it.
+- The ask is a sell the member is considering or its tax, a plan or a buy not yet made, a sheet of trades, whether to sell, or a list of recorded trades. Use the Hand-offs below.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and save nothing.
 - A tool says the connection lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and save nothing.
 - A tool says the connection lacks portfolio:write, or the member's role cannot write. Answer "This connection cannot save trades. Reconnect and approve portfolio:write, or ask a household admin for Investments write access." and save nothing.
@@ -32,6 +32,9 @@ Resolve every field from the message and the reads before you ask anything. Gues
    - The side, the quantity and the price ("cumparat 5 US.SIMO la 215.73" is a buy of 5 at 215.73).
    - The date: today unless the message gives one. Leave `fees` out, so the broker's fee rule fills them.
    - A part no field takes, such as the time or an order number, is not saved.
+   - Recording asks. When the member only says that they want to record a trade, ask once, in one message, for the asset, the side, the quantity, the price, the broker and the date, and call no write until the member answers.
+   - A part of a holding in words. When the member names the part of a holding they sold in words ("half", "all", "a third of my NVDA"), take the quantity from the open units of that asset and instrument at that broker: "all" is every open unit, and a fraction is that part of the open units rounded down to a whole unit. Show the quantity as a guess with the open units in brackets: "50 (half of your 101 NVDA at XTB)". When the asset is held at more than one broker, ask the broker as in step 3.
+   - A buy in other words. Read "added to", "bought more" and "topped up" as a buy.
 2. Guess these when the message does not state them, and do not ask first:
    - The instrument: the one the portfolio holds of that asset at that broker, else shares. Held there both ways, shares. Show the other in brackets: "Shares (or CFD)".
    - A sell's lots at a lot-selection broker: the oldest set of whole open lots of that instrument that totals the quantity. It takes the oldest lot that can be part of such a set, then the oldest next one, and so on. Name each lot by its date, units and price, and list the other open lots in brackets. When no set of whole open lots totals the quantity, list the open lots with their dates and prices, ask which ones the sell closed, and call no write until the member answers. Send the lots as `closedLotIds`.
@@ -80,7 +83,20 @@ Show one summary and end it with "Save or change?". It holds, in this order:
 2. Every amount carries its currency code and every change its sign.
 3. When the answer gives a current price, mark it as `ytd-gains` does: Stale with the price's time, Estimate, No price or Incomplete, each reason once under the answer, with one "Prices as of" line.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: the summary as a short table of the fields and the preview's figures, then "Save or change?". No chart.
+
 ## Hand-offs
 
-- A plan or a rebalance: `rebalance-plan`.
-- A sell's tax before selling: `sell-tax-preview`.
+- A plan, a rebalance or a buy not yet made: `rebalance-plan`.
+- A sell the member is considering, or its tax: `sell-tax-preview`.
+- A sheet or a file of trades or starting values: `import-sheet`.
+- Whether to sell, or how a holding is doing: `portfolio-briefing`.
+- A list of recorded trades: no skill; the tool's own description says how.

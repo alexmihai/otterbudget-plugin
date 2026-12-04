@@ -1,18 +1,21 @@
 ---
 name: portfolio-briefing
-description: "Briefs the member on their OtterBudget portfolio today or this week: value and change, the largest movers, stale prices, negative cash, lines off target, payouts due in 30 days and earnings reports due in 7 days. Use for today, this morning or this week. Never for this year (ytd-gains), the watchlist (watchlist-review), changes to the app (whats-new), or an ask about earnings reports alone or about one report (earnings-preview)."
+description: Use when the member asks "How is my portfolio doing?", "What are my winning positions?", "How is my portfolio doing today?" or "Give me my weekly update." Value, movers, gains since bought.
 ---
 
 # Portfolio briefing
 
-Brief the member on the connected OtterBudget portfolio for today or for this week, from the tools below. This skill only reads. Give no figure that these steps do not produce, and none for this year.
+Brief the member on the connected OtterBudget portfolio: with no period named, for today, for this week, or since they bought. This skill only reads. Give no figure that these steps do not produce, and none for this year.
 
 ## When it applies
 
 - The ask is for today, this morning, this week, or what moved. Answer it. An ask for the week gets "The week" below; any other ask gets "Today".
-- The ask is about this year or a past year. Hand over to `ytd-gains` and give no figure.
+- The ask names no period ("How is my portfolio doing?", "How are my investments doing?", "What's my portfolio worth?"). Run "No period" below.
+- The ask is which positions win or lose and names no period ("What are my winning positions?", "Which of my stocks are down?"). Run "Since bought" below.
+- The ask names one held asset and no period ("How is my NVDA position doing?"). Run "One holding" below.
+- The ask is about this year or a past year. Hand over to `ytd-gains` for gain amounts, and to `holdings-filter` for which holdings win or lose this year, and give no figure.
 - The ask is about one earnings report, or about earnings reports alone. Hand over to `earnings-preview`.
-- The ask names another period, such as a month. Answer "This covers today and this week only." and give no figure.
+- The ask names another period, such as a month. Answer "This covers today, this week and since you bought. For this year, ask for your gains this year; for other periods, see the Dashboard's value chart." and give no figure.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
 - A tool says exchange rates are missing, or `list_holdings` gives no `total`. Say the briefing waits for FX rates and give no figure.
@@ -69,6 +72,30 @@ Put the mark on the row and give each reason once under the answer.
 - Incomplete: a figure a step needs is missing, such as a previous close or a rate. Leave the row out of every figure that needs it and name it.
 - A bond or a deposit has no day change. Say once that the change covers the holdings with a quote.
 
+## No period
+
+When the ask names no period, give, in this order:
+
+1. The total value in the reporting currency and its change since the previous close, as "Today" computes them, each with its code and sign.
+2. The three largest winners and the three largest losers since bought, as "Since bought" below gives them, each with its amount and its percent. With fewer than three, list the ones there are.
+3. The line "For the movers and what is due, ask about today or this week; for this year's gains, ask about this year."
+
+Give no other part of today's answer.
+
+## Since bought
+
+When the ask is which positions win or lose and names no period, list each open stock, ETF and bond position whose Unrealized P&L is above 0 for winning, or below 0 for losing, as the ticker page gives it. Take the figures from `list_holdings`' unrealized figures, cost and lots, in the asset's trade currency, and convert nothing.
+
+- The amount is the Unrealized P&L in the trade currency. The percent is that amount over the money put in: shares over their cost, CFD lots over their opening notional (their `units` x `price`), a bond's coupons landed over its cost. An asset's CFD lots are a row of their own, from `cfd.unrealized` of its broker parts.
+- A bond before its first coupon is at 0, so it is neither.
+- Rank the rows by percent, the largest gain (or loss) first, with each currency's subtotal and no sum across currencies.
+- Open with one sentence that says that the figures are since the member bought each position, and that "this year" is a separate ask.
+- Deposits are not positions. Say once: "Deposits are left out; their interest is in your payouts."
+
+## One holding
+
+When the ask names one held asset and no period, give its units, its value in the reporting currency with today's change, and its Unrealized P&L since bought with its percent in the trade currency, and no this-year figure; its gain this year is the `ytd-gains` ask. An ask for advice on it ("Should I sell NVDA?") gets the same figures, and you recommend no buy, no sell and no hold. For a sell's tax, hand over to `sell-tax-preview`.
+
 ## The answer
 
 1. Open with the total value in the reporting currency and the portfolio change since the previous close, or for the week, in amount and percent, each with its code and sign.
@@ -83,6 +110,16 @@ Put the mark on the row and give each reason once under the answer.
 
 Every amount carries its currency code, and every change its sign.
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the movers or the positions, ranked. Chart: horizontal bars of the change or the gain in percent, winners to the right and losers to the left, at most 10 each way. Dashboard on ask: the value and its change, the movers, the winners and losers since bought, the lines off target, and the payouts and reports due.
+
 ## Hand-offs
 
 - Gains or performance this year or in a past year: `ytd-gains`.
@@ -91,3 +128,8 @@ Every amount carries its currency code, and every change its sign.
 - Coupons, maturities or payouts asked on their own: `upcoming-payouts`.
 - One broker's cash balance: `cash-check`.
 - One earnings report's date, figures or note, or an ask about earnings reports alone: `earnings-preview`.
+- Which holdings win or lose this year, or match other Assets filters: `holdings-filter`.
+- Everything the member holds, in one total: `my-money`.
+- What changed in the app: `whats-new`.
+- Spending, budgets or a month against the last: `spending-check`.
+- A sell's tax: `sell-tax-preview`.

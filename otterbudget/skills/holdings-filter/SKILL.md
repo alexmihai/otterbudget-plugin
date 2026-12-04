@@ -1,6 +1,6 @@
 ---
 name: holdings-filter
-description: "Finds the holdings in the member's OtterBudget portfolio that match the Assets page's filters: winning, losing or flat this year on Total YTD, weight in the portfolio, held since this year or earlier years, price alerts, kind, broker, sector, industry, geography, currency and labels. Use for which positions are winning or losing this year, or which match such filters. Not for gain amounts per asset (ytd-gains), price alerts alone (watchlist-review) or concentration (allocation-checkup)."
+description: Use when the member asks "Which stocks are winning this year?", "What did I buy this year that is losing?" or "Which holdings are at least 5% of my portfolio?" Filters as Assets does.
 ---
 
 # Holdings filter
@@ -10,6 +10,7 @@ Find the holdings of the connected OtterBudget portfolio that match the filters 
 ## When it applies
 
 - The ask is for the holdings that are winning, losing or flat this year; that weigh at least or at most a share of the portfolio; that were bought this year or are held from earlier years; or that have a price alert, together with another filter. Each of these MAY be narrowed by a kind, a broker, a sector, an industry, a geography, a currency or a label. Answer it.
+- The ask names no period ("What are my winning positions?", "Which of my stocks are down?"). That is not this skill's: it goes by the gain since bought. Hand over to `portfolio-briefing` and give no rows.
 - The ask is for gain amounts per asset in its trade currency, or this year's gains of sold positions. Hand it off (below).
 - The ask names another year. Answer "This uses the current calendar year only, from 1 January to today, as the Assets page's filters do." and give no rows.
 - The ask names two or more brokers or banks. Answer "This filters at every broker or at one. Name one, or tick several in the Broker filter on Assets." and give no rows.
@@ -59,9 +60,19 @@ Apply each group the ask names, from these fields only:
 7. When the ask uses Price alert, say "A price target is not an instruction to buy or sell."
 8. End with "Set the same filters on Assets to see these rows in the app."
 
+## How an answer shows
+
+- Sentence and table: when the answer gives figures or records, open with one sentence that answers the ask, then give them in a Markdown table. A refusal, a question and an answer with no row are sentences only.
+- One chart: where your client can draw a chart in the chat, and the answer compares 3 or more figures of one kind, draw the one chart that the Shows line names, unasked, from the table's figures only. Keep the table. Draw no second chart. A summary before a write, a plan and a list whose rows mix flags of different kinds compare no figures and get no chart.
+- A dashboard only on ask: when the member asks for a dashboard, or for a page or a report of the answer, and your client can make an artifact, build one page from the same figures, with the parts that the Shows line names. Share or publish it nowhere beyond the member's own private link. Build none unasked. Where your client cannot make one, answer as above and say in one sentence that this client shows no page.
+- The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
+- One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
+
+Shows: a table of the matches. Chart: when 3 rows or more match, bars of Total YTD for a YTD performance ask, else of Weight, all in the reporting currency or in percent. Dashboard on ask: the table and the chart.
+
 ## Hand-offs
 
 - Gain amounts per asset in its trade currency, or this year's gains of sold positions: `ytd-gains`.
 - Price alerts alone: `watchlist-review`.
-- Concentration, caps or targets: `allocation-checkup`.
-- The holdings' moves today or this week: `portfolio-briefing`.
+- Concentration, diversification, caps, targets or a sector's share: `allocation-checkup`.
+- The holdings' moves today or this week, or winning and losing with no period: `portfolio-briefing`.
