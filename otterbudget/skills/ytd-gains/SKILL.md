@@ -10,9 +10,9 @@ Compute Active YTD, Closed YTD and Total YTD for the stocks and ETFs of the conn
 ## When it applies
 
 - The ask is for gains, returns or performance this year, YTD or year to date, for the portfolio, its stocks and ETFs, one ticker or one broker ("How did my portfolio do this year?", "What are my gains on AAPL since January?"). Answer it.
-- The ask is how the portfolio is doing with no period, which positions win or lose with no period, which holdings win or lose this year, spending this year, payouts or dividends, or a tax question. Hand over as the hand-offs say and give no figure.
+- The ask is how the portfolio is doing with no period, which positions win or lose with no period, which holdings win or lose this year, spending this year, payouts, interest or dividends, or a tax question. Hand over as the hand-offs say and give no figure.
 - The ask names another period. Answer "This computes the current calendar year only, from 1 January to today." and give no figure.
-- The ask covers bonds or deposits. Give no figure for them and say "Bond and deposit gains are not computed here, because the OtterBudget tools do not give a bond's last coupon date or a computed total for the deposits that matured or were cancelled this year; Gains YTD on the Dashboard includes them." If the ask covers bonds, follow it with "To see the coupons your bonds paid this year, open Assets, switch to Closed, pick this year and choose Bonds." An ask about the whole portfolio gets the stocks and ETFs answer with those two sentences.
+- The ask covers bonds or deposits. Give no figure for them and say "Bond and deposit gains are not computed here. Gains YTD on the Dashboard includes them." If the ask covers bonds, follow it with "To see the coupons your bonds paid this year, open Assets, switch to Closed, pick this year and choose Bonds." An ask about the whole portfolio gets the stocks and ETFs answer with those two sentences.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments access." and give no figure.
 
@@ -73,5 +73,5 @@ Shows: a table per trade currency, as above. Chart: when one currency group hold
 - How the portfolio or a holding is doing with no period, today, this week or last month, or which positions win or lose with no period: `portfolio-briefing`.
 - Which holdings win or lose this year, or match other Assets filters: `holdings-filter`.
 - Spending this year: `spending-check`.
-- Coupons, maturities, payouts or dividends: `upcoming-payouts`.
+- Coupons, maturities, payouts, interest or dividends: `upcoming-payouts`.
 - Tax already paid this year: the server's guidance.

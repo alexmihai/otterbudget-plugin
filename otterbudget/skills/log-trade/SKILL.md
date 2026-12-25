@@ -44,6 +44,16 @@ Resolve every field from the message and the reads before you ask anything. Gues
 5. Call `add_position` without `reviewed`, then show the summary as set out in "The summary".
 6. Several trades in one ask: preview them one at a time in date order. Take one yes for each trade and save it before you preview the next.
 
+## A matured bond
+
+When the member records the maturity of a bond ("My Fidelis bond matured, record it."), it is a sell, resolved as any new trade with these values:
+
+- The quantity: every open unit of the bond at that broker. Held at more than one broker, ask which broker.
+- The price: the face value a unit, and the date: the maturity date, both from the bond details of `get_holding`. Never put the final coupon in the price: Closed YTD adds a sold bond's interest beside its price.
+- Send `fees` 0.
+
+Above "Save or change?" the summary says: "This records the sell alone. Record maturity on Deposits & Bonds records it with the final coupon in one step. After this sell, the app does not add that coupon to the cash."
+
 ## A new ticker
 
 A buy of a ticker the portfolio has no asset for is a new trade like any other: resolve it, guess what it leaves out and preview it with `add_position` without `reviewed`. The tool adds the asset in the same save, and its preview says "Saving adds the asset ..." with the asset's name, exchange, currency, kind and sector. Put that line in the summary, above the preview's figures. A ticker the member watches takes the watchlist item's details, and any other ticker the price provider's.
@@ -100,3 +110,4 @@ Shows: the summary as a short table of the fields and the preview's figures, the
 - A sheet or a file of trades or starting values: `import-sheet`.
 - Whether to sell, or how a holding is doing: `portfolio-briefing`.
 - A list of recorded trades: no skill; the tool's own description says how.
+- Whether a coupon is in the cash, or adding one to it: `upcoming-payouts`.

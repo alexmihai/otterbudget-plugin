@@ -1,18 +1,20 @@
 ---
 name: upcoming-payouts
-description: Use when the member asks "When is my next coupon?", "What payouts do I get in the next months?", "When does my deposit mature?" or about dividends. Coupons and maturities.
+description: Use when the member asks "When is my next coupon?", "When does my deposit mature?", "Which bonds paid me today?" or about dividends. Coupons and maturities, past and to come.
 ---
 
-# Upcoming payouts
+# Payouts
 
-Show the coupons and maturities of the connected OtterBudget portfolio's bonds and deposits, as the Dashboard's Upcoming payouts card shows them. Read only. Give no figure that `list_upcoming_payouts` does not return.
+Show the coupons and maturities of the connected OtterBudget portfolio's bonds and deposits: those to come, as the Dashboard's Upcoming payouts card shows them, and those already paid, as Deposits & Bonds shows them. Read only. Give no figure that `list_upcoming_payouts` or `list_past_payouts` does not return, but for the total that "The answer" asks for.
 
 ## When it applies
 
-- The ask is for coupons, maturities or payouts, such as "When is my next coupon?", "What matures in the next 90 days?" or "When does my deposit mature?". Answer it.
+- The ask is for coupons, maturities or payouts to come, such as "When is my next coupon?", "What matures in the next 90 days?" or "When does my deposit mature?". Answer it.
+- The ask is about what was paid, or whether a coupon is in the cash, such as "Which bonds paid me today?", "What did my bonds pay me last month?", "How much interest did my deposits earn this year?" or "Did I add my last coupon to the cash?". Run "Past payouts" below.
+- The member asks to add a coupon to the cash ("Add this coupon to my cash."). Save nothing and say "Open Deposits & Bonds and press Add to cash on the coupon's row." For a matured bond, say "Open Deposits & Bonds and press Record maturity on the bond's row."
 - The ask names a maturity beyond the next 12 months, such as "When does my Fidelis 2031 bond mature?". Run "A maturity beyond 12 months" below.
 - The ask is about dividends ("How much did I earn in dividends?"). Give no figure and say "Dividends are not tracked."
-- The ask is about interest earned this year, months that savings would cover, a repeating expense, or subscriptions. Hand over as the hand-offs say and give no figure.
+- The ask is about gains this year, recording a sell or a matured bond, months that savings would cover, a repeating expense, or subscriptions. Hand over as the hand-offs say and give no figure.
 - The OtterBudget tools are not available to you. Answer "OtterBudget is not connected. In claude.ai, Desktop or Cowork, open the plugin's Connectors tab and choose Connect. In Claude Code, run /mcp and choose Authenticate." and give no figure.
 - A tool says the connection has no portfolio or lacks portfolio:read. Answer "This connection cannot read a portfolio. Reconnect and approve portfolio:read, or ask a household admin for Investments read access." and give no figure.
 
@@ -38,7 +40,28 @@ The rows reach past 12 months, so cut them first. Count from today, which is the
 2. Give no amount.
 3. Say that this answer covers 12 months, so this maturity is not in its list.
 
+## Past payouts
+
+1. Take the period from the ask: today; last month, that calendar month; this year, from 1 January to today; or the period it names; with no period named, the last 30 days with today (from 30 days before today to today). Say which period.
+2. Call `list_past_payouts` with that period as `from` and `to`. An ask about one bond passes its ticker or ISIN as `ticker`. An ask about bonds alone passes `kinds` `coupon` and `bond_maturity`, about coupons alone `coupon`, and about deposits alone `deposit_maturity` and `deposit_cancelled`. For the last coupon, pass `kinds` `coupon` and no period, and answer for the rows of the newest date.
+3. When `truncated` is true, say that the list shows the newest rows only and that the sums cover every payout of the period. Read a narrower period when the member asks for the rest.
+4. Call `list_upcoming_payouts` too. List each of its `matured` rows dated in the period apart, as "awaiting your decision", in no sum.
+
+For what was paid:
+
+1. One row per payout: its date, kind, name, broker or bank, and its amount in its own currency (`amount`, `amountCurrency`), with `amountReporting` beside it when the two currencies differ.
+2. Under the rows, give the interest first, from `interestReporting`, as "Interest €974.24". When principal or face value was repaid (`totalReporting` differs from `interestReporting`), give the whole amount apart, as "Paid with principal €21,384.24". Never call principal or face value a gain or income.
+3. A row with `depositStatus` `rolled_over` reads "Rolled over". A `deposit_cancelled` row has no amount and reads "No interest".
+4. When the member asks whether a coupon is in the cash, follow the row's `cash`: `state` `added` reads "Added to cash" with `received` in the row's own currency, `not_added` reads "Not added to cash", and for `unknown` say that the app does not know.
+5. When nothing was paid in the period, say so and name the period.
+6. When `waitingForFx` is true, give the amounts in their own currency, give no reporting-currency amount and no sum, and say that the payouts wait for FX rates.
+7. Say: "The amounts are gross, deposit interest stays gross, no tax is computed and dividends are not tracked."
+8. For an ask by label ("how much did Alex's deposits earn?"), say that the tools give no labels for payouts.
+9. Every amount carries its currency. Add no amounts of different currencies yourself.
+
 ## The answer
+
+For payouts to come:
 
 1. Open with the rows, one per line, each with: the mark (Coupon, Matures or Matured), the date, the name, the broker or the bank, and the amount in the reporting currency. Add the amount in its own currency beside it when its `amountCurrency` differs from the reporting currency. A bond's row also gives its units.
 2. A Matured row reads "Matured" and "awaiting your decision".
@@ -57,11 +80,12 @@ The rows reach past 12 months, so cut them first. Count from today, which is the
 - The same figures: a chart or a dashboard shows no figure the table lacks, and keeps each figure's currency code, its sign, its marks (Stale, Estimate, No price, Incomplete) and the "Prices as of" and "Rates as of" lines.
 - One currency per axis: a chart never puts two currencies on one axis. When the figures are in several currencies, chart the rows of the currency with the most rows and name that currency under the chart.
 
-Shows: a table by date. Chart: bars per month in the reporting currency when the rows span 3 months or more, else one bar per row when there are 3 rows or more. Dashboard on ask: the table and the chart.
+Shows: a table by date. Chart: bars per month in the reporting currency when the rows span 3 months or more, else one bar per row when there are 3 rows or more; for what was paid, the bars show the interest. Dashboard on ask: the table and the chart.
 
 ## Hand-offs
 
-- Interest or gains earned this year: `ytd-gains`.
+- Gains earned this year: `ytd-gains`.
+- Recording a sell or a matured bond as a trade: `log-trade`.
 - Months that savings would cover: `can-i-afford`.
 - A repeating expense: `log-expense`.
 - Subscriptions or what the member spends: `spending-check`.

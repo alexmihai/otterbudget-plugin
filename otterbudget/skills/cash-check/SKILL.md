@@ -60,3 +60,4 @@ Shows: a table of the accounts and the brokers' balances per currency, then the 
 - Setting an account's or a broker's balance: no skill; the tool's own description says how.
 - All the member's money in one total, their net worth or where it is: `my-money`.
 - Brokers' cash from a sheet or a file: `import-sheet`.
+- Whether a coupon was added to the cash: `upcoming-payouts`.
